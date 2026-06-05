@@ -1,0 +1,62 @@
+# Post Bot 示例配置文件
+data_dir: "./data"
+log_dir: "./logs"
+
+encryption:
+  key_file: "./data/.encryption_key"
+  algorithm: "fernet"
+
+database:
+  url: "sqlite:///./data/post_bot.db"
+  echo: false
+
+scheduler:
+  timezone: "Asia/Shanghai"
+  max_concurrent_publishes: 3
+  poll_interval_seconds: 60
+  enable_best_time_suggestion: true
+  best_time_hours: [8, 12, 18, 21]
+
+retry:
+  max_attempts: 5
+  initial_delay_seconds: 5.0
+  max_delay_seconds: 300.0
+  backoff_multiplier: 2.0
+  jitter: true
+
+analytics:
+  enabled: true
+  data_retention_days: 90
+  fetch_interval_minutes: 30
+
+logging:
+  level: "INFO"
+  file: "./logs/post_bot.log"
+  max_bytes: 10485760
+  backup_count: 5
+
+# 各平台配置
+platforms:
+  weibo:
+    enabled: true
+    rate_limit_per_hour: 30
+    max_retries: 3
+    retry_backoff_factor: 2.0
+
+  wechat:
+    enabled: true
+    rate_limit_per_hour: 10
+    max_retries: 3
+    retry_backoff_factor: 2.0
+
+  xiaohongshu:
+    enabled: true
+    rate_limit_per_hour: 20
+    max_retries: 3
+    retry_backoff_factor: 2.0
+
+  x:
+    enabled: true
+    rate_limit_per_hour: 50
+    max_retries: 3
+    retry_backoff_factor: 2.0
